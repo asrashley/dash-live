@@ -1,5 +1,6 @@
 import { render } from 'preact';
 import { App } from './App'
+import log from 'loglevel';
 
 import './styles/main.less';
 
@@ -10,5 +11,7 @@ if (root === null) {
     root.setAttribute('id', 'app');
     document.body.appendChild(root);
 }
+
+log.setLevel('debug');
 
 render(<App />, root);

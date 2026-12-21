@@ -184,9 +184,11 @@ exports[`EditStreamPage component > allows an existing stream to be edited 1`] =
                     Tracks
                   </div>
                 </div>
-                <ul>
+                <ul
+                  data-last-modified="2026-12-22T00:00:00.000Z"
+                >
                   <li
-                    class="row mt-1 p-1  bg-secondary-subtle"
+                    class="row mt-1 p-1 bg-secondary-subtle"
                     data-item-id="2"
                     draggable="true"
                     key="2"
@@ -305,7 +307,7 @@ exports[`EditStreamPage component > allows an existing stream to be edited 1`] =
                     </div>
                   </li>
                   <li
-                    class="row mt-1 p-1  bg-primary-subtle"
+                    class="row mt-1 p-1 bg-primary-subtle"
                     data-item-id="1"
                     draggable="true"
                     key="1"

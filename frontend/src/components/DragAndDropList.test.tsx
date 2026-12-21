@@ -1,21 +1,20 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { createEvent, fireEvent } from "@testing-library/preact";
+import { cleanup, createEvent, fireEvent } from "@testing-library/preact";
 import { signal } from "@preact/signals";
 
 import { renderWithProviders } from "../test/renderWithProviders";
-import { RenderItemProps, DragAndDropList } from "./DragAndDropList";
+import { DragAndDropList } from "./DragAndDropList";
 
 type ItemType = {
   pk: number;
   title: string;
 };
 
-function RenderItem({ item, index, ...props }: RenderItemProps) {
-  const row = item as ItemType;
+function RenderItem({ item, index }: {item: ItemType; index: number}) {
   return (
-    <li {...props}>
-      {index}: {row.title}
-    </li>
+    <span>
+      {index}: {item.title}
+    </span>
   );
 }
 
@@ -28,11 +27,18 @@ function createDragOver(elt: HTMLElement, y: number): DragEvent {
     return dragOver as DragEvent;
 }
 
+function getKey(item: ItemType) {
+  return item.pk.toString();
+}
+
 describe("DragAndDropList component", () => {
+  const testDate = new Date(2026, 11, 22);
   const items = signal<ItemType[]>([]);
-  const setItems = vi.fn();
+  const setOrdering = vi.fn();
 
   beforeEach(() => {
+    vi.useFakeTimers();
+    vi.setSystemTime(testDate);
     items.value = [
       {
         pk: 1,
@@ -55,16 +61,19 @@ describe("DragAndDropList component", () => {
 
   afterEach(() => {
     vi.clearAllMocks();
+    vi.useRealTimers();
+    cleanup();
   });
 
   test("matches snapshot", () => {
     const { asFragment } = renderWithProviders(
       <DragAndDropList
         items={items}
-        RenderItem={RenderItem}
-        dataKey="pk"
-        setItems={setItems}
-      />
+        getKey={getKey}
+        setOrdering={setOrdering}
+      >
+        {(item, index) => <RenderItem item={item} index={index} />}
+      </DragAndDropList>
     );
     expect(asFragment()).toMatchSnapshot();
   });
@@ -73,12 +82,12 @@ describe("DragAndDropList component", () => {
     const { getAllBySelector } = renderWithProviders(
       <DragAndDropList
         items={items}
-        RenderItem={RenderItem}
-        dataKey="pk"
-        setItems={setItems}
-      />
+        getKey={getKey}
+        setOrdering={setOrdering}
+      >
+        {(item, index) => <RenderItem item={item} index={index} />}
+      </DragAndDropList>
     );
-    const [one, two, three, four] = items.value;
     const listItems = getAllBySelector("li");
     const boxes = listItems.map((elt) => elt.getBoundingClientRect());
 
@@ -94,10 +103,10 @@ describe("DragAndDropList component", () => {
     dragOver = createDragOver(listItems[2], boxes[2].top + 2);
     fireEvent(listItems[2], dragOver);
     fireEvent.drag(listItems[0]);
-    expect(setItems).not.toHaveBeenCalled();
+    expect(setOrdering).not.toHaveBeenCalled();
     fireEvent.drop(listItems[2]);
     fireEvent.dragEnd(listItems[0]);
-    expect(setItems).toHaveBeenCalledTimes(1);
-    expect(setItems).toHaveBeenCalledWith([two, three, one, four]);
+    expect(setOrdering).toHaveBeenCalledTimes(1);
+    expect(setOrdering).toHaveBeenCalledWith(["2", "3", "1", "4"]);
   });
 });

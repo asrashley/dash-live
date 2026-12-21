@@ -132,10 +132,11 @@ function setOrdering({ model, periodPks }: SetOrderingProps) {
   if (!model.value) {
     return;
   }
+  const strPeriodPks = periodPks.map(pk => String(pk));
   const periods = model.value.periods.map((p) => {
     return {
       ...p,
-      ordering: periodPks.indexOf(p.pk) + 1,
+      ordering: strPeriodPks.indexOf(String(p.pk)) + 1,
     };
   });
   periods.sort((a, b) => a.ordering - b.ordering);

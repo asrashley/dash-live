@@ -3503,7 +3503,9 @@ exports[`main entry-point app > matches snapshot for add MPS 1`] = `
                       Tracks
                     </div>
                   </div>
-                  <ul />
+                  <ul
+                    data-last-modified="2025-01-02T03:04:05.000Z"
+                  />
                   <div
                     class="btn-toolbar"
                   >
@@ -4279,9 +4281,11 @@ exports[`main entry-point app > matches snapshot for edit MPS 1`] = `
                       Tracks
                     </div>
                   </div>
-                  <ul>
+                  <ul
+                    data-last-modified="2025-01-02T03:04:05.000Z"
+                  >
                     <li
-                      class="row mt-1 p-1  bg-secondary-subtle"
+                      class="row mt-1 p-1 bg-secondary-subtle"
                       data-item-id="2"
                       draggable="true"
                       key="2"
@@ -4400,7 +4404,7 @@ exports[`main entry-point app > matches snapshot for edit MPS 1`] = `
                       </div>
                     </li>
                     <li
-                      class="row mt-1 p-1  bg-primary-subtle"
+                      class="row mt-1 p-1 bg-primary-subtle"
                       data-item-id="1"
                       draggable="true"
                       key="1"

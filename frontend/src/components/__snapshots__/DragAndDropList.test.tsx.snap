@@ -2,14 +2,18 @@
 
 exports[`DragAndDropList component > matches snapshot 1`] = `
 <DocumentFragment>
-  <ul>
+  <ul
+    data-last-modified="2026-12-22T00:00:00.000Z"
+  >
     <li
       class=""
       data-item-id="1"
       draggable="true"
       key="1"
     >
-      0: Item One
+      <span>
+        0: Item One
+      </span>
     </li>
     <li
       class=""
@@ -17,7 +21,9 @@ exports[`DragAndDropList component > matches snapshot 1`] = `
       draggable="true"
       key="2"
     >
-      1: Item Two
+      <span>
+        1: Item Two
+      </span>
     </li>
     <li
       class=""
@@ -25,7 +31,9 @@ exports[`DragAndDropList component > matches snapshot 1`] = `
       draggable="true"
       key="3"
     >
-      2: Item Three
+      <span>
+        2: Item Three
+      </span>
     </li>
     <li
       class=""
@@ -33,7 +41,9 @@ exports[`DragAndDropList component > matches snapshot 1`] = `
       draggable="true"
       key="4"
     >
-      3: Item Four
+      <span>
+        3: Item Four
+      </span>
     </li>
   </ul>
 </DocumentFragment>

@@ -164,7 +164,9 @@ exports[`AddStreamPage component > allows a new stream to be added 1`] = `
                     Tracks
                   </div>
                 </div>
-                <ul />
+                <ul
+                  data-last-modified="2026-02-02T00:00:00.000Z"
+                />
                 <div
                   class="btn-toolbar"
                 >

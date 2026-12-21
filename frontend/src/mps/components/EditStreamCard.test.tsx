@@ -129,7 +129,7 @@ describe("EditStreamCard", () => {
       expect.objectContaining({ status: 204 })
     );
     // allow the await for deleteStream() to have been processed
-    await new Promise<void>(setImmediate);
+    await new Promise<void>(resolve => setImmediate(resolve));
     expect(setLocation).toHaveBeenCalledTimes(1);
     expect(setLocation).toHaveBeenCalledWith(uiRouteMap.listMps.url());
   });
