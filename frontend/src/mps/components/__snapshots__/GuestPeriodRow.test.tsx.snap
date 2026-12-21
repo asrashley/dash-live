@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`GuestPeriodRow component > matches snapshot for period 'p1' 1`] = `
+exports[`GuestPeriodRow component > matches snapshot for period p1 1`] = `
 <DocumentFragment>
   <div
     class="col period-ordering"
@@ -54,7 +54,7 @@ exports[`GuestPeriodRow component > matches snapshot for period 'p1' 1`] = `
 </DocumentFragment>
 `;
 
-exports[`GuestPeriodRow component > matches snapshot for period 'p2' 1`] = `
+exports[`GuestPeriodRow component > matches snapshot for period p2 1`] = `
 <DocumentFragment>
   <div
     class="col period-ordering"

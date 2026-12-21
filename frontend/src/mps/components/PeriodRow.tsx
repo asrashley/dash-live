@@ -112,19 +112,16 @@ export function PeriodRow({ period }: PeriodRowProps) {
     [modifyPeriod, pk]
   );
 
-  const setStream = useCallback(
-    ({ value }: {name: string, value: number}) => {
+  function setStream({ value }: {name: string, value: number}) {
       const stream = streamsMap.value.get(`${value}`);
       if (stream){
         setPeriodStream(pk, stream, period.tracks, modifyPeriod);
       }
-    },
-    [modifyPeriod, period, pk, streamsMap]
-  );
+  }
 
-  const deletePeriodBtn = useCallback(() => {
+  function deletePeriodBtn() {
     removePeriod(pk);
-  }, [pk, removePeriod]);
+  }
 
   return <Fragment>
     <div className="col period-ordering">
@@ -138,7 +135,7 @@ export function PeriodRow({ period }: PeriodRowProps) {
         error={pidError}
         required />
     </div>
-    <div class="col period-stream">
+    <div className="col period-stream">
       <StreamSelection
         name={`stream_${pk}`}
         value={currentStream}
@@ -146,7 +143,7 @@ export function PeriodRow({ period }: PeriodRowProps) {
         error={streamSelectionError}
         required />
     </div>
-    <div class="col period-start">
+    <div className="col period-start">
       <TimeDeltaInput
         value={start}
         name={`start_${pk}`}
@@ -154,7 +151,7 @@ export function PeriodRow({ period }: PeriodRowProps) {
         error={startError}
         required />
     </div>
-    <div class="col period-duration">
+    <div className="col period-duration">
       <TimeDeltaInput
         value={duration}
         name={`duration_${pk}`}

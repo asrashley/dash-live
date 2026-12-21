@@ -88,9 +88,9 @@ interface ModifyPeriodProps {
 }
 
 function modifyPeriod({ model, periodPk, track, tracks: newTracks, period }: ModifyPeriodProps) {
-  // eslint-disable-next-line prefer-const
-  let { modified, lastModified = 0 } = model.value;
-  const periods = model.value.periods.map((prd) => {
+  const { lastModified = 0 } = model.value;
+  let { modified } = model.value;
+  const periods = model.value.periods.map((prd: MpsPeriod) => {
     if (prd.pk !== periodPk) {
       return prd;
     }
@@ -114,6 +114,7 @@ function modifyPeriod({ model, periodPk, track, tracks: newTracks, period }: Mod
       tracks,
     };
   });
+
   model.value = {
     ...model.value,
     periods,

@@ -1,5 +1,5 @@
-import { useComputed, type ReadonlySignal } from "@preact/signals";
 import { useCallback, useContext } from "preact/hooks";
+import { useComputed, type ReadonlySignal } from "@preact/signals";
 
 import { AllStreamsContext } from '../../hooks/useAllStreams';
 import { DecoratedStream } from "../../types/DecoratedStream";
@@ -7,7 +7,7 @@ import { DecoratedStream } from "../../types/DecoratedStream";
 export interface StreamSelectionProps {
   value: ReadonlySignal<DecoratedStream| undefined>,
   name: string;
-  error?: ReadonlySignal<string| undefined>;
+  error: ReadonlySignal<string| undefined>;
   required?: boolean;
   onChange: (props: {name: string, value: number}) => void;
 }
@@ -15,14 +15,14 @@ export interface StreamSelectionProps {
 export function StreamSelection({ value, onChange, name, error, required }: StreamSelectionProps) {
   const { allStreams } = useContext(AllStreamsContext);
   const className = useComputed<string>(() => {
-    const validationClass = error?.value
+    const validationClass = error.value
       ? " is-invalid"
       : value.value
       ? " is-valid"
     : "";
     return `form-select${validationClass}`;
   });
-  const selectValue = useComputed(() => value.value?.pk ?? "");
+  const selectValue = useComputed<string>(() => `${value.value?.pk ?? "-"}`);
 
   const changeHandler = useCallback(
     (ev: Event) => {
@@ -45,7 +45,7 @@ export function StreamSelection({ value, onChange, name, error, required }: Stre
     required={required}
   >
     <option value="">--Select a stream--</option>
-    {allStreams.value.map((s) => <option key={s.pk} value={s.pk}>{s.title}</option>)}
+    {allStreams.value.map((stream: DecoratedStream) => <option key={stream.pk} value={`${stream.pk}`}>{stream.title}</option>)}
   </select>;
 }
 
