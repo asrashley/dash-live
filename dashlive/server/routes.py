@@ -289,7 +289,7 @@ routes: dict[str, Route] = {
         handler='esm.ModuleWrapper',
         title='ESM JavaScript wrapper'),
     'api-add-mps': Route(
-        r'/api/multi-period-streams/.add',
+        r'/api/multi-period-streams/add/',
         handler='multi_period_streams.AddStream',
         title='Add new multi-period stream'),
     "api-cgi-options": Route(
@@ -297,7 +297,7 @@ routes: dict[str, Route] = {
         handler='esm.CgiOptionsPage',
         title='Manifest and Media CGI options'),
     'api-edit-mps': Route(
-        r'/api/multi-period-streams/<mps_name>',
+        r'/api/multi-period-streams/edit/<mps_name>',
         handler='multi_period_streams.EditStream',
         title='Edit multi-period stream'),
     "api-edit-user": Route(
@@ -351,10 +351,10 @@ routes: dict[str, Route] = {
 }
 
 ui_routes: dict[str, UiRoute] = {
-    "add-mps": UiRoute(r'/multi-period-streams/.add'),
+    "add-mps": UiRoute(r'/multi-period-streams/add/'),
     "change-password": UiRoute(r'/change-password'),
     "cgi-options": UiRoute(r'/options'),
-    "edit-mps": UiRoute(r'/multi-period-streams/<mps_name>'),
+    "edit-mps": UiRoute(r'/multi-period-streams/edit/<mps_name>'),
     "edit-user": UiRoute(r'/users/<username>'),
     "home": UiRoute(r'/'),
     "list-mps": UiRoute(r'/multi-period-streams'),

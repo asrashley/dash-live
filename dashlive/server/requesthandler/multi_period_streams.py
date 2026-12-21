@@ -8,6 +8,7 @@
 import datetime
 import logging
 from typing import cast, NamedTuple, TypedDict
+from typing_extensions import NotRequired
 
 import flask
 from flask_jwt_extended import jwt_required
@@ -18,6 +19,7 @@ from dashlive.server import models
 from dashlive.server.models.adaptation_set import AdaptationSetJson
 from dashlive.server.options.container import OptionsContainer
 from dashlive.server.options.form_input_field import FormInputContext
+from dashlive.server.options.options_types import CgiOptionsContainerType
 from dashlive.utils.date_time import from_isodatetime, timecode_to_timedelta
 from dashlive.utils.json_object import JsonObject
 from dashlive.utils.timezone import UTC
@@ -69,7 +71,11 @@ class MultiPeriodStreamData(TypedDict):
     pk: int | None
     name: str
     title: str
+    modified: NotRequired[bool]
     periods: list[PeriodJsonData]
+    options: NotRequired[CgiOptionsContainerType]
+    csrf_token: NotRequired[str]
+    lastModified: NotRequired[int]
 
 
 def process_period(mp_stream: models.MultiPeriodStream,
@@ -99,9 +105,6 @@ def process_period(mp_stream: models.MultiPeriodStream,
     if mf.representation is None:
         return f"MediaFile {mf.name} in stream {stream.directory} needs indexing"
     now = datetime.datetime.now(tz=UTC())
-    timing = DashTiming(now, stream.timing_reference, options)
-    mf.representation.set_dash_timing(
-        timing, period_start=period.start, period_time_offset=period.start, duration=period.duration)
     period.stream = stream
     period.stream_pk = stream.pk
     period.ordering = data['ordering']
@@ -110,6 +113,9 @@ def process_period(mp_stream: models.MultiPeriodStream,
         period.start = datetime.timedelta()
     else:
         period.start = from_isodatetime(data['start'])
+    timing = DashTiming(now, stream.timing_reference, options)
+    mf.representation.set_dash_timing(
+        timing, period_start=period.start, period_time_offset=period.start, duration=period.duration)
     mod_seg, start_tc, origin = mf.representation.get_segment_index(
         int(period.start.total_seconds() * mf.representation.timescale))
     period.start = timecode_to_timedelta(start_tc, mf.representation.timescale)

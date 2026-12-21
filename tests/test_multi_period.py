@@ -22,11 +22,16 @@
 import logging
 import unittest
 
+import flask
+
 from dashlive.server import models
+from dashlive.server.requesthandler.csrf import CsrfTokenCollectionJson
+from dashlive.server.requesthandler.multi_period_streams import MultiPeriodStreamData
+from dashlive.server.requesthandler.user_management import LoginResponseJson
 
 from .mixins.check_manifest import DashManifestCheckMixin
 from .mixins.flask_base import FlaskTestBase
-from .mixins.stream_fixtures import MPS_FIXTURE
+from .mixins.stream_fixtures import BBB_FIXTURE, MPS_FIXTURE
 
 class MultiPeriodTests(FlaskTestBase, DashManifestCheckMixin):
     def test_delete_stream(self) -> None:
@@ -82,6 +87,71 @@ class MultiPeriodTests(FlaskTestBase, DashManifestCheckMixin):
             mps_name=MPS_FIXTURE.name,
             debug=False,
             simplified=True)
+
+    def test_add_stream(self) -> None:
+        self.setup_media()
+        with self.app.app_context():
+            stream = models.Stream.get(directory=BBB_FIXTURE.name)
+            assert stream is not None
+        login: LoginResponseJson = self.login_user(is_admin=True)
+        req = self.client.get(
+            flask.url_for("api-refresh-csrf-tokens"),
+            headers={
+                'Authorization': f"Bearer {login['accessToken']['jwt']}",
+            })
+        self.assert200(req)
+        csrf_tokens: CsrfTokenCollectionJson = req.json["csrfTokens"]
+        client_request: MultiPeriodStreamData = {
+            "csrf_token": csrf_tokens['streams'],
+            "modified": True,
+            "name": "audio",
+            "options": {},
+            "periods": [{
+                "duration": "PT25.04S",
+                "new": True,
+                "ordering": 1,
+                "parent": None,
+                "pid": "p1",
+                "pk": None,
+                "start": "",
+                "stream": stream.pk,
+                "tracks": [{
+                    "clearBitrates": 8,
+                    "codec_fourcc": "avc1",
+                    "content_type": "video",
+                    "enabled": True,
+                    "encrypted": False,
+                    "encryptedBitrates": 0,
+                    "lang": None,
+                    "role": "main",
+                    "track_id": 1
+                }, {
+                    "clearBitrates": 1,
+                    "codec_fourcc": "mp4a",
+                    "content_type": "audio",
+                    "enabled": True,
+                    "encrypted": False,
+                    "encryptedBitrates": 0,
+                    "lang": None,
+                    "role": "main",
+                    "track_id": 2
+                }]
+            }],
+            "pk": None,
+            "title": "test add a stream",
+        }
+
+        url = flask.url_for('api-add-mps')
+        req = self.client.put(url, json=client_request, headers={
+            'Authorization': f"Bearer {login['accessToken']['jwt']}",
+        })
+        self.assert200(req)
+        new_mps = req.json
+        self.assertEqual(new_mps["errors"], [])
+        self.assertTrue(new_mps["success"])
+        with self.app.app_context():
+            mps = models.MultiPeriodStream.get(pk=new_mps["model"]["pk"])
+            self.assertIsNotNone(mps)
 
 
 if __name__ == "__main__":
