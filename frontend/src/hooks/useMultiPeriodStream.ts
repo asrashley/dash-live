@@ -88,7 +88,6 @@ interface ModifyPeriodProps {
 }
 
 function modifyPeriod({ model, periodPk, track, tracks: newTracks, period }: ModifyPeriodProps) {
-  const { lastModified = 0 } = model.value;
   let { modified } = model.value;
   const periods = model.value.periods.map((prd: MpsPeriod) => {
     if (prd.pk !== periodPk) {
@@ -108,6 +107,7 @@ function modifyPeriod({ model, periodPk, track, tracks: newTracks, period }: Mod
       });
     }
     modified = true;
+
     return {
       ...prd,
       ...period,
@@ -115,11 +115,15 @@ function modifyPeriod({ model, periodPk, track, tracks: newTracks, period }: Mod
     };
   });
 
+  if (!modified) {
+    return;
+  }
+
   model.value = {
     ...model.value,
     periods,
     modified,
-    lastModified: modified ? Date.now() : lastModified,
+    lastModified: Date.now(),
   };
 }
 

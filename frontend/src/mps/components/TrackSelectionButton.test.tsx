@@ -35,7 +35,7 @@ describe("TrackSelectionButton component", () => {
     role: "alternate",
     enabled: false,
   }];
-  const period: MpsPeriod = {
+  const periodTemplate: MpsPeriod = {
     duration: "PT30S",
     ordering: 1,
     parent: 1,
@@ -45,11 +45,13 @@ describe("TrackSelectionButton component", () => {
     stream: dStream.pk,
     tracks,
   };
+  const period = signal<MpsPeriod>(periodTemplate);
   const stream = signal<DecoratedStream | undefined>(dStream);
   const selectTracks = vi.fn();
 
   beforeEach(() => {
     stream.value = undefined;
+    period.value = structuredClone(periodTemplate);
   });
 
   afterEach(() => {
@@ -66,11 +68,10 @@ describe("TrackSelectionButton component", () => {
   });
 
   test("no selected tracks", () => {
-    const prd = structuredClone(period);
-    prd.tracks[0].enabled = false;
-    prd.tracks[1].enabled = false;
+    period.value.tracks[0].enabled = false;
+    period.value.tracks[1].enabled = false;
     const { getByText, getBySelector } = renderWithProviders(
-      <TrackSelectionButton period={prd} stream={stream} selectTracks={selectTracks} />
+      <TrackSelectionButton period={period} stream={stream} selectTracks={selectTracks} />
     );
     getByText("----");
     const elt = getBySelector('.btn') as HTMLAnchorElement;
@@ -79,14 +80,13 @@ describe("TrackSelectionButton component", () => {
   });
 
   test("one selected track in a stream", () => {
-    const prd = structuredClone(period);
-    prd.tracks = [period.tracks[0]];
+    period.value.tracks = [period.value.tracks[0]];
     const dStream2 = structuredClone(dStream);
     dStream2.tracks = [dStream.tracks[0]];
     stream.value = dStream2;
     const { getByText } = renderWithProviders(
       <TrackSelectionButton
-        period={prd}
+        period={period}
         stream={stream}
         selectTracks={selectTracks}
       />
@@ -95,12 +95,11 @@ describe("TrackSelectionButton component", () => {
   });
 
   test("1/3 selected tracks", () => {
-    const prd = structuredClone(period);
-    prd.tracks[1].enabled = false;
+    period.value.tracks[1].enabled = false;
     stream.value = dStream;
     const { getByText } = renderWithProviders(
       <TrackSelectionButton
-        period={prd}
+        period={period}
         stream={stream}
         selectTracks={selectTracks}
       />

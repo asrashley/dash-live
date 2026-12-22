@@ -76,7 +76,7 @@ export function PeriodsTable() {
             classNames={classNames}
             getKey={getKey}
           >
-            {(item) => <RenderRow item={item} mediaPermission={mediaPermission} />}
+            {(item) => <RenderRow pk={item.pk} periods={periods} mediaPermission={mediaPermission} />}
           </DragAndDropList>
         <ButtonToolbar onAddPeriod={addPeriodBtn} />
       </div>
@@ -91,11 +91,19 @@ function getKey(item: MpsPeriod): string {
   return item.pk?.toString() ?? '';
 }
 
-function RenderRow({ item, mediaPermission }: { item: MpsPeriod; mediaPermission: ReadonlySignal<boolean> }) {
+interface RenderRowProps {
+  pk: number | string;
+  periods: ReadonlySignal<MpsPeriod[]>;
+  mediaPermission: ReadonlySignal<boolean>;
+}
+function RenderRow({ pk, periods, mediaPermission }: RenderRowProps) {
+  const item = useComputed(() => periods.value.find(prd => prd.pk === pk)); 
   return (
-    <Show when={mediaPermission} fallback={<GuestPeriodRow period={item} />}>
-      <PeriodRow period={item} />
-    </Show> 
+    <Show when={item}>
+      <Show when={mediaPermission} fallback={<GuestPeriodRow period={item as ReadonlySignal<MpsPeriod>} />}>
+        <PeriodRow period={item as ReadonlySignal<MpsPeriod>} />
+      </Show> 
+    </Show>
   )
 }
 
