@@ -12,6 +12,7 @@ if (root === null) {
     document.body.appendChild(root);
 }
 
-log.setLevel('debug');
+const logLevel = localStorage.getItem('dashlive.logLevel')?.toUpperCase();
+log.setLevel(logLevel ? logLevel as log.LogLevelDesc : 'info');
 
 render(<App />, root);
