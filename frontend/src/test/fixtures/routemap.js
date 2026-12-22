@@ -174,10 +174,16 @@ export const routeMap = {
     url: ({spk}) => `/stream/${spk}/delete`,
   },
   addStream: {
-    title: "Add stream",
+    title: "Add a stream",
     re: /\/streams\/add/,
     route: "/streams/add",
     url: () => `/streams/add`,
+  },
+  uploadStream: {
+    title: "Start uploading a stream",
+    re: /\/streams\/upload/,
+    route: "/streams/upload",
+    url: () => `/streams/upload`,
   },
   viewStream: {
     title: "Edit Stream",
@@ -265,9 +271,9 @@ export const routeMap = {
   },
   addMps: {
     title: "Add new multi-period stream",
-    re: /\/api\/multi-period-streams\/.add/,
-    route: "/api/multi-period-streams/.add",
-    url: () => `/api/multi-period-streams/.add`,
+    re: /\/api\/multi-period-streams\/add\//,
+    route: "/api/multi-period-streams/add/",
+    url: () => `/api/multi-period-streams/add/`,
   },
   cgiOptions: {
     title: "Manifest and Media CGI options",
@@ -277,9 +283,9 @@ export const routeMap = {
   },
   editMps: {
     title: "Edit multi-period stream",
-    re: /\/api\/multi-period-streams\/(?<mps_name>\w+)/,
-    route: "/api/multi-period-streams/:mps_name",
-    url: ({mps_name}) => `/api/multi-period-streams/${mps_name}`,
+    re: /\/api\/multi-period-streams\/edit\/(?<mps_name>\w+)/,
+    route: "/api/multi-period-streams/edit/:mps_name",
+    url: ({mps_name}) => `/api/multi-period-streams/edit/${mps_name}`,
   },
   editUser: {
     title: "Edit User",
@@ -358,9 +364,9 @@ export const routeMap = {
 export const uiRouteMap = {
   addMps: {
     title: "add-mps",
-    re: /\/multi-period-streams\/.add/,
-    route: "/multi-period-streams/.add",
-    url: () => `/multi-period-streams/.add`,
+    re: /\/multi-period-streams\/add/,
+    route: "/multi-period-streams/add",
+    url: () => `/multi-period-streams/add`,
   },
   changePassword: {
     title: "change-password",
@@ -376,9 +382,15 @@ export const uiRouteMap = {
   },
   editMps: {
     title: "edit-mps",
-    re: /\/multi-period-streams\/(?<mps_name>\w+)/,
-    route: "/multi-period-streams/:mps_name",
-    url: ({mps_name}) => `/multi-period-streams/${mps_name}`,
+    re: /\/multi-period-streams\/edit\/(?<mps_name>\w+)/,
+    route: "/multi-period-streams/edit/:mps_name",
+    url: ({mps_name}) => `/multi-period-streams/edit/${mps_name}`,
+  },
+  editMpsRedirect: {
+    title: "edit-mps-redirect",
+    re: /\/multi-period-streams\/edit/,
+    route: "/multi-period-streams/edit",
+    url: () => `/multi-period-streams/edit`,
   },
   editUser: {
     title: "edit-user",

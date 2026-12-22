@@ -3297,7 +3297,7 @@ exports[`main entry-point app > matches snapshot for add MPS 1`] = `
     <nav
       aria-label="breadcrumb"
       class="breadcrumbs"
-      data-location="/multi-period-streams/.add"
+      data-location="/multi-period-streams/add"
     >
       <ol
         class="breadcrumb"
@@ -3329,7 +3329,7 @@ exports[`main entry-point app > matches snapshot for add MPS 1`] = `
           id="crumb_2"
         >
           <span>
-            .add
+            add
           </span>
         </li>
       </ol>
@@ -4055,7 +4055,7 @@ exports[`main entry-point app > matches snapshot for edit MPS 1`] = `
     <nav
       aria-label="breadcrumb"
       class="breadcrumbs"
-      data-location="/multi-period-streams/demo"
+      data-location="/multi-period-streams/edit/demo"
     >
       <ol
         class="breadcrumb"
@@ -4083,8 +4083,19 @@ exports[`main entry-point app > matches snapshot for edit MPS 1`] = `
           </a>
         </li>
         <li
-          class="breadcrumb-item active"
+          class="breadcrumb-item "
           id="crumb_2"
+        >
+          <a
+            href="/multi-period-streams/edit"
+            title="edit"
+          >
+            edit
+          </a>
+        </li>
+        <li
+          class="breadcrumb-item active"
+          id="crumb_3"
         >
           <span>
             demo
@@ -10152,7 +10163,7 @@ exports[`main entry-point app > matches snapshot for list MPS 1`] = `
             class="name text-center"
           >
             <a
-              href="/multi-period-streams/demo"
+              href="/multi-period-streams/edit/demo"
             >
               demo
             </a>
@@ -10161,7 +10172,7 @@ exports[`main entry-point app > matches snapshot for list MPS 1`] = `
             class="title text-center"
           >
             <a
-              href="/multi-period-streams/demo"
+              href="/multi-period-streams/edit/demo"
             >
               first title
             </a>
@@ -10182,7 +10193,7 @@ exports[`main entry-point app > matches snapshot for list MPS 1`] = `
             class="name text-center"
           >
             <a
-              href="/multi-period-streams/second"
+              href="/multi-period-streams/edit/second"
             >
               second
             </a>
@@ -10191,7 +10202,7 @@ exports[`main entry-point app > matches snapshot for list MPS 1`] = `
             class="title text-center"
           >
             <a
-              href="/multi-period-streams/second"
+              href="/multi-period-streams/edit/second"
             >
               Second MPS example
             </a>
@@ -10214,7 +10225,7 @@ exports[`main entry-point app > matches snapshot for list MPS 1`] = `
     >
       <a
         class="btn btn-primary btn-sm m-2"
-        href="/multi-period-streams/.add"
+        href="/multi-period-streams/add"
       >
         Add a Stream
       </a>

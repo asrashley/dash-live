@@ -43,7 +43,7 @@ describe("EditStreamPage component", () => {
   });
 
   test("allows an existing stream to be edited", async () => {
-    const path = "/multi-period-streams/demo";
+    const path = uiRouteMap.editMps.url({ mps_name: "demo" });
     const { asFragment, findByText, getBySelector, getByText } = renderWithProviders(
       <EndpointContext.Provider value={apiRequests}>
       <Route component={EditStreamPage} path={uiRouteMap.editMps.route} />
