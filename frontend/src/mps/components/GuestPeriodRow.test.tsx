@@ -47,7 +47,7 @@ describe("GuestPeriodRow component", () => {
     async (item: MpsPeriod) => {
       const { asFragment, findByText } = renderWithProviders(
         <AllStreamsContext.Provider value={allStreamsHook}>
-          <GuestPeriodRow period={item} />
+          <GuestPeriodRow period={signal(item)} />
         </AllStreamsContext.Provider>
       );
       const decStream = streamsMap.value.get(`${item.stream}`);
@@ -61,7 +61,7 @@ describe("GuestPeriodRow component", () => {
     const period = model.periods[0];
     const { getBySelector, appState: state } = renderWithProviders(
       <AllStreamsContext.Provider value={allStreamsHook}>
-        <GuestPeriodRow period={period} />
+        <GuestPeriodRow period={signal(period)} />
       </AllStreamsContext.Provider>
     );
     const elt = getBySelector(".period-tracks > .btn") as HTMLButtonElement;

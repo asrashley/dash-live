@@ -1,0 +1,17 @@
+.drag-container {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.dragging {
+  opacity: 0.4;
+  transition: opacity 1ms ease;
+}
+
+.dragging-target-start {
+  border-top: 2px solid royalblue;
+}
+
+.dragging-target-end {
+  border-bottom: 2px solid royalblue;
+}

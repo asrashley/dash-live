@@ -27,6 +27,7 @@ export function EditStreamForm({ name, newStream }: EditStreamFormProps) {
   const { user } = useContext(WhoAmIContext);
   const { appendMessage } = useMessages();
   const canModify = useComputed<boolean>(() => user.value.permissions.media);
+  const readOnly = useComputed<boolean>(() => !user.value.permissions.media)
   const validationClass = useComputed<string>(() => {
     if (!modified.value || !canModify.value) {
       return "";
@@ -37,6 +38,8 @@ export function EditStreamForm({ name, newStream }: EditStreamFormProps) {
   });
   const nameError = useComputed<string>(() => errors.value.name ?? "");
   const titleError = useComputed<string>(() => errors.value.title ?? "");
+  const modelName = useComputed<string>(() => model.value.name);
+  const modelTitle = useComputed<string>(() => model.value.title);
 
   const setName = useCallback(
     (ev: Event) => {
@@ -94,20 +97,20 @@ export function EditStreamForm({ name, newStream }: EditStreamFormProps) {
       <TextInputRow
         name="name"
         label="Name"
-        value={model.value.name}
+        value={modelName}
         text="Unique name for this stream"
         onInput={setName}
         error={nameError}
-        disabled={!canModify.value}
+        disabled={readOnly}
       />
       <TextInputRow
         name="title"
         label="Title"
-        value={model.value.title}
+        value={modelTitle}
         text="Title for this stream"
         onInput={setTitle}
         error={titleError}
-        disabled={!canModify.value}
+        disabled={readOnly}
       />
       <OptionsRow name={name} canModify={canModify} />
       <FormRow className={formRowClass} name="periods" label="Periods">

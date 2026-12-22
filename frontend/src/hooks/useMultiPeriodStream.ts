@@ -88,9 +88,8 @@ interface ModifyPeriodProps {
 }
 
 function modifyPeriod({ model, periodPk, track, tracks: newTracks, period }: ModifyPeriodProps) {
-  // eslint-disable-next-line prefer-const
-  let { modified, lastModified = 0 } = model.value;
-  const periods = model.value.periods.map((prd) => {
+  let { modified } = model.value;
+  const periods = model.value.periods.map((prd: MpsPeriod) => {
     if (prd.pk !== periodPk) {
       return prd;
     }
@@ -108,17 +107,23 @@ function modifyPeriod({ model, periodPk, track, tracks: newTracks, period }: Mod
       });
     }
     modified = true;
+
     return {
       ...prd,
       ...period,
       tracks,
     };
   });
+
+  if (!modified) {
+    return;
+  }
+
   model.value = {
     ...model.value,
     periods,
     modified,
-    lastModified: modified ? Date.now() : lastModified,
+    lastModified: Date.now(),
   };
 }
 
@@ -131,10 +136,11 @@ function setOrdering({ model, periodPks }: SetOrderingProps) {
   if (!model.value) {
     return;
   }
+  const strPeriodPks = periodPks.map(pk => String(pk));
   const periods = model.value.periods.map((p) => {
     return {
       ...p,
-      ordering: periodPks.indexOf(p.pk) + 1,
+      ordering: strPeriodPks.indexOf(String(p.pk)) + 1,
     };
   });
   periods.sort((a, b) => a.ordering - b.ordering);

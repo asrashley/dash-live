@@ -80,6 +80,7 @@ class ManifestContext:
             self.mpd_id = multi_period.name
             self.title = multi_period.title
         else:
+            assert stream is not None
             self.mpd_id = stream.directory
             self.title = stream.title
             self.timing_ref = stream.timing_reference
@@ -97,7 +98,7 @@ class ManifestContext:
         if self.timing_ref is not None:
             timing = DashTiming(self.now, self.timing_ref, options)
 
-        if timing and not multi_period:
+        if timing and self.timing_ref is not None and not multi_period:
             self.mediaDuration = self.timing_ref.media_duration_timedelta().total_seconds()
 
         if multi_period:
@@ -291,7 +292,6 @@ class ManifestContext:
             audio_adps = self.calculate_audio_adaptation_sets(stream)
             text_adps = self.calculate_text_adaptation_sets(
                 stream, video.lang)
-        assert video is not None
         if timing:
             self.update_timing(timing, db_period)
             if opts.mode == "live":
@@ -304,7 +304,8 @@ class ManifestContext:
 
         self.cgi_params = self.calculate_cgi_parameters(
             options=opts, audio=audio_adps, video=video)
-        video.append_cgi_params(self.cgi_params.video)
+        if video:
+            video.append_cgi_params(self.cgi_params.video)
         for audio in audio_adps:
             audio.append_cgi_params(self.cgi_params.audio)
         for text in text_adps:
@@ -324,7 +325,8 @@ class ManifestContext:
             else:
                 period.event_streams.append(ev_stream)
         if db_period is None:
-            period.adaptationSets.append(video)
+            if video is not None:
+                period.adaptationSets.append(video)
             period.adaptationSets += audio_adps
             period.adaptationSets += text_adps
             if opts.videoThumbnails:
@@ -519,7 +521,7 @@ class ManifestContext:
             self,
             options: OptionsContainer,
             audio: list[AdaptationSet],
-            video: AdaptationSet) -> CgiParameterCollection:
+            video: AdaptationSet | None) -> CgiParameterCollection:
         exclude = {'encrypted', 'mode'}
 
         vid_cgi_params = options.generate_cgi_parameters(
@@ -534,7 +536,7 @@ class ManifestContext:
         clk_cgi_params = options.generate_cgi_parameters(
             use=OptionUsage.TIME, exclude=exclude)
 
-        if options.videoErrors:
+        if options.videoErrors and video is not None:
             times = self.calculate_injected_error_segments(
                 options.videoErrors,
                 self.now,
@@ -553,7 +555,7 @@ class ManifestContext:
                     audio[0].representations[0])
                 aud_cgi_params['aerr'] = times
 
-        if options.videoCorruption:
+        if options.videoCorruption and video is not None:
             errs = [(None, tc) for tc in options.videoCorruption]
             segs = self.calculate_injected_error_segments(
                 errs,

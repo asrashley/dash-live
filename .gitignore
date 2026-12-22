@@ -6,8 +6,10 @@
 .env
 .project
 .pydevproject
+.vscode
 htmlcov
-./media/
+coverage
+media
 node_modules
 runner.py
 settings.py

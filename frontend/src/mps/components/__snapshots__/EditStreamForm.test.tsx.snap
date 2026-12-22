@@ -170,9 +170,11 @@ exports[`EditStreamForm component > matches snapshot for an existing stream 1`] 
                 Tracks
               </div>
             </div>
-            <ul>
+            <ul
+              data-last-modified="2026-12-12T00:00:00.000Z"
+            >
               <li
-                class="row mt-1 p-1  bg-secondary-subtle"
+                class="row mt-1 p-1 bg-secondary-subtle"
                 data-item-id="2"
                 draggable="true"
                 key="2"
@@ -226,8 +228,8 @@ exports[`EditStreamForm component > matches snapshot for an existing stream 1`] 
                 >
                   <input
                     class="form-control is-valid"
-                    id="field-pid_2"
-                    name="pid_2"
+                    id="field-pid"
+                    name="pid"
                     required=""
                     type="text"
                   />
@@ -237,7 +239,7 @@ exports[`EditStreamForm component > matches snapshot for an existing stream 1`] 
                 >
                   <select
                     class="form-select is-valid"
-                    name="stream_2"
+                    name="stream"
                     required=""
                   >
                     <option
@@ -263,7 +265,7 @@ exports[`EditStreamForm component > matches snapshot for an existing stream 1`] 
                   <input
                     class="form-control is-valid"
                     min="00:00:00"
-                    name="start_2"
+                    name="start"
                     step="1"
                     type="time"
                   />
@@ -274,7 +276,7 @@ exports[`EditStreamForm component > matches snapshot for an existing stream 1`] 
                   <input
                     class="form-control is-valid"
                     min="00:00:01"
-                    name="duration_2"
+                    name="duration"
                     step="1"
                     type="time"
                   />
@@ -291,7 +293,7 @@ exports[`EditStreamForm component > matches snapshot for an existing stream 1`] 
                 </div>
               </li>
               <li
-                class="row mt-1 p-1  bg-primary-subtle"
+                class="row mt-1 p-1 bg-primary-subtle"
                 data-item-id="1"
                 draggable="true"
                 key="1"
@@ -345,8 +347,8 @@ exports[`EditStreamForm component > matches snapshot for an existing stream 1`] 
                 >
                   <input
                     class="form-control is-valid"
-                    id="field-pid_1"
-                    name="pid_1"
+                    id="field-pid"
+                    name="pid"
                     required=""
                     type="text"
                   />
@@ -356,7 +358,7 @@ exports[`EditStreamForm component > matches snapshot for an existing stream 1`] 
                 >
                   <select
                     class="form-select is-valid"
-                    name="stream_1"
+                    name="stream"
                     required=""
                   >
                     <option
@@ -382,7 +384,7 @@ exports[`EditStreamForm component > matches snapshot for an existing stream 1`] 
                   <input
                     class="form-control is-valid"
                     min="00:00:00"
-                    name="start_1"
+                    name="start"
                     step="1"
                     type="time"
                   />
@@ -393,7 +395,7 @@ exports[`EditStreamForm component > matches snapshot for an existing stream 1`] 
                   <input
                     class="form-control is-valid"
                     min="00:00:01"
-                    name="duration_1"
+                    name="duration"
                     step="1"
                     type="time"
                   />

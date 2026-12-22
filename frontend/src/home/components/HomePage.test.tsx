@@ -162,6 +162,31 @@ describe("HomePage", () => {
     await findByText("no streams in the database", { exact: false });
   });
 
+  test("shows error if fetching streams fails", async () => {
+    const csrf_tokens = {
+      files: "qHAQOfmIb",
+      kids: "dNFBz6LI",
+      streams: "S_f42Pmob",
+      upload: "geVWPK6i",
+    };
+    endpoint.setResponseModifier('get', routeMap.listStreams.url(), async () => {
+      return jsonResponse({
+        csrf_tokens,
+        keys: [],
+        streams: [],
+      });
+    });
+    endpoint.setResponseModifier('get', routeMap.listMps.url(), async () => {
+      return jsonResponse([], 500);
+    });
+    const { findByText } = renderWithProviders(
+      <EndpointContext.Provider value={apiRequests}>
+        <HomePage />
+      </EndpointContext.Provider>
+    );
+    await findByText("Fetching multi-period streams list failed", { exact: false });
+  });
+
   test("shows manifest contents", async () => {
     const user = userEvent.setup();
 

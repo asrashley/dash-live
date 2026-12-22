@@ -1,5 +1,6 @@
 import { render } from 'preact';
 import { App } from './App'
+import log from 'loglevel';
 
 import './styles/main.less';
 
@@ -10,5 +11,8 @@ if (root === null) {
     root.setAttribute('id', 'app');
     document.body.appendChild(root);
 }
+
+const logLevel = localStorage.getItem('dashlive.logLevel')?.toUpperCase();
+log.setLevel(logLevel ? logLevel as log.LogLevelDesc : 'info');
 
 render(<App />, root);

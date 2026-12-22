@@ -17,13 +17,14 @@ describe("StreamSelection component", () => {
   const allStreams = signal<DecoratedStream[]>([]);
   const loaded = signal<boolean>(false);
   const streamsMap = signal<Map<string, DecoratedStream>>(new Map());
-  const error = signal<string | null>(null);
+  const allStreamsError = signal<string | null>(null);
   const useAllStreamsHookMock: UseAllStreamsHook = {
     allStreams,
     loaded,
     streamsMap,
-    error,
+    error: allStreamsError,
   };
+  const selectionError = signal<string | undefined>();
   const onChange = vi.fn();
   const decoratedStreams = decorateAllStreams(streams);
   const value = signal<DecoratedStream | undefined>(decoratedStreams[0]);
@@ -32,7 +33,8 @@ describe("StreamSelection component", () => {
     allStreams.value = decoratedStreams;
     value.value = decoratedStreams[0];
     loaded.value = true;
-    error.value = null;
+    allStreamsError.value = null;
+    selectionError.value = undefined;
   });
 
   afterEach(() => {
@@ -46,6 +48,7 @@ describe("StreamSelection component", () => {
           name="sel"
           required
           value={value}
+          error={selectionError}
           onChange={onChange}
         />
       </AllStreamsContext.Provider>
@@ -55,7 +58,7 @@ describe("StreamSelection component", () => {
   });
 
   test('select with an error', () => {
-    const streamSelectionError = signal<string | undefined>("value is bad");
+    selectionError.value = "value is bad";
     const { getBySelector } = renderWithProviders(
         <AllStreamsContext.Provider value={useAllStreamsHookMock}>
           <StreamSelection
@@ -63,7 +66,7 @@ describe("StreamSelection component", () => {
             required
             value={value}
             onChange={onChange}
-            error={streamSelectionError}
+            error={selectionError}
           />
         </AllStreamsContext.Provider>
       );
@@ -77,6 +80,7 @@ describe("StreamSelection component", () => {
           <StreamSelection
             name="sel"
             value={value}
+            error={selectionError}
             required
             onChange={onChange}
           />
@@ -93,6 +97,7 @@ describe("StreamSelection component", () => {
             name="sel"
             required
             value={value}
+            error={selectionError}
             onChange={onChange}
           />
         </AllStreamsContext.Provider>

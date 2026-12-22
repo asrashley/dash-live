@@ -80,7 +80,7 @@ describe("PeriodRow component", () => {
       const { asFragment, findByText } = renderWithProviders(
         <AllStreamsContext.Provider value={allStreamsHook}>
           <MultiPeriodModelContext.Provider value={multiPeriodStreamHook}>
-            <PeriodRow period={item} />
+            <PeriodRow period={signal(item)} />
           </MultiPeriodModelContext.Provider>
         </AllStreamsContext.Provider>
       );
@@ -96,7 +96,7 @@ describe("PeriodRow component", () => {
     const { getBySelector, appState: state } = renderWithProviders(
       <AllStreamsContext.Provider value={allStreamsHook}>
         <MultiPeriodModelContext.Provider value={multiPeriodStreamHook}>
-          <PeriodRow period={period} />
+          <PeriodRow period={signal(period)} />
         </MultiPeriodModelContext.Provider>
       </AllStreamsContext.Provider>
     );
@@ -121,7 +121,7 @@ describe("PeriodRow component", () => {
     const { getBySelector } = renderWithProviders(
       <AllStreamsContext.Provider value={allStreamsHook}>
         <MultiPeriodModelContext.Provider value={multiPeriodStreamHook}>
-          <PeriodRow period={period} />
+          <PeriodRow period={signal(period)} />
         </MultiPeriodModelContext.Provider>
       </AllStreamsContext.Provider>
     );
@@ -143,7 +143,7 @@ describe("PeriodRow component", () => {
     const { getBySelector } = renderWithProviders(
       <AllStreamsContext.Provider value={allStreamsHook}>
         <MultiPeriodModelContext.Provider value={multiPeriodStreamHook}>
-          <PeriodRow period={period} />
+          <PeriodRow period={signal(period)} />
         </MultiPeriodModelContext.Provider>
       </AllStreamsContext.Provider>
     );

@@ -5,7 +5,6 @@ import userEvent from "@testing-library/user-event";
 import { useContext } from "preact/hooks";
 import { useLocation } from "wouter-preact";
 import log from "loglevel";
-import { setImmediate } from "timers";
 
 import { routeMap, uiRouteMap } from "@dashlive/routemap";
 
@@ -65,6 +64,7 @@ function AllStreams({ name, newStream }: EditStreamFormProps) {
 }
 
 describe("EditStreamForm component", () => {
+  const testDate = new Date(2026, 11, 12);
   const needsRefreshToken = vi.fn();
   const hasUserInfo = vi.fn();
   const setLocation = vi.fn();
@@ -111,6 +111,7 @@ describe("EditStreamForm component", () => {
   });
 
   afterEach(() => {
+    vi.useRealTimers();
     endpoint.shutdown();
     vi.clearAllMocks();
     fetchMock.mockReset();
@@ -118,6 +119,8 @@ describe("EditStreamForm component", () => {
 
   test("matches snapshot for an existing stream", async () => {
     expect(userInfo).toBeDefined();
+    vi.useFakeTimers();
+    vi.setSystemTime(testDate);
     const { asFragment, findByText, findAllByText, whoAmI } =
       renderWithProviders(<Wrapper newStream={false} name={mps_name} />, {
         userInfo,
@@ -139,7 +142,7 @@ describe("EditStreamForm component", () => {
   test.each<[string, boolean]>([
     ["edit a stream", false],
     ["create a new stream", true],
-  ])("edit %s and save changes", async (_title:string, newStream: boolean) => {
+  ])("%s and save changes", async (_title:string, newStream: boolean) => {
     expect(userInfo).toBeDefined();
     const user = userEvent.setup();
     const { getByText, findAllByText, findBySelector, getBySelector } = renderWithProviders(
@@ -159,6 +162,7 @@ describe("EditStreamForm component", () => {
     await user.type(nameElt, "newname{enter}");
     await user.clear(titleElt);
     await user.type(titleElt, "title for this stream{enter}");
+
     if (newStream) {
       const addBtn = getByText("Add a Period") as HTMLButtonElement;
       await user.click(addBtn);
@@ -167,12 +171,13 @@ describe("EditStreamForm component", () => {
     }
     const btn = getByText(newStream ? "Save new stream" : "Save Changes") as HTMLButtonElement;
     expect(btn.disabled).toEqual(false);
+
     await user.click(btn);
     await expect(editProm).resolves.toEqual(
       expect.objectContaining({ status: 200 })
     );
     // allow the await for saveChanges() to have been processed
-    await new Promise<void>(setImmediate);
+    await new Promise(resolve => setTimeout(resolve, 0));
     if (newStream) {
       expect(setLocation).toHaveBeenCalledWith(uiRouteMap.listMps.url());
     } else {

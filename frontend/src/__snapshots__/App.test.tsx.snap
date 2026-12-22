@@ -3297,7 +3297,7 @@ exports[`main entry-point app > matches snapshot for add MPS 1`] = `
     <nav
       aria-label="breadcrumb"
       class="breadcrumbs"
-      data-location="/multi-period-streams/.add"
+      data-location="/multi-period-streams/add"
     >
       <ol
         class="breadcrumb"
@@ -3329,7 +3329,7 @@ exports[`main entry-point app > matches snapshot for add MPS 1`] = `
           id="crumb_2"
         >
           <span>
-            .add
+            add
           </span>
         </li>
       </ol>
@@ -3503,7 +3503,9 @@ exports[`main entry-point app > matches snapshot for add MPS 1`] = `
                       Tracks
                     </div>
                   </div>
-                  <ul />
+                  <ul
+                    data-last-modified="2025-01-02T03:04:05.000Z"
+                  />
                   <div
                     class="btn-toolbar"
                   >
@@ -4053,7 +4055,7 @@ exports[`main entry-point app > matches snapshot for edit MPS 1`] = `
     <nav
       aria-label="breadcrumb"
       class="breadcrumbs"
-      data-location="/multi-period-streams/demo"
+      data-location="/multi-period-streams/edit/demo"
     >
       <ol
         class="breadcrumb"
@@ -4081,8 +4083,19 @@ exports[`main entry-point app > matches snapshot for edit MPS 1`] = `
           </a>
         </li>
         <li
-          class="breadcrumb-item active"
+          class="breadcrumb-item "
           id="crumb_2"
+        >
+          <a
+            href="/multi-period-streams/edit"
+            title="edit"
+          >
+            edit
+          </a>
+        </li>
+        <li
+          class="breadcrumb-item active"
+          id="crumb_3"
         >
           <span>
             demo
@@ -4279,9 +4292,11 @@ exports[`main entry-point app > matches snapshot for edit MPS 1`] = `
                       Tracks
                     </div>
                   </div>
-                  <ul>
+                  <ul
+                    data-last-modified="2025-01-02T03:04:05.000Z"
+                  >
                     <li
-                      class="row mt-1 p-1  bg-secondary-subtle"
+                      class="row mt-1 p-1 bg-secondary-subtle"
                       data-item-id="2"
                       draggable="true"
                       key="2"
@@ -4335,8 +4350,8 @@ exports[`main entry-point app > matches snapshot for edit MPS 1`] = `
                       >
                         <input
                           class="form-control is-valid"
-                          id="field-pid_2"
-                          name="pid_2"
+                          id="field-pid"
+                          name="pid"
                           required=""
                           type="text"
                         />
@@ -4346,7 +4361,7 @@ exports[`main entry-point app > matches snapshot for edit MPS 1`] = `
                       >
                         <select
                           class="form-select is-valid"
-                          name="stream_2"
+                          name="stream"
                           required=""
                         >
                           <option
@@ -4372,7 +4387,7 @@ exports[`main entry-point app > matches snapshot for edit MPS 1`] = `
                         <input
                           class="form-control is-valid"
                           min="00:00:00"
-                          name="start_2"
+                          name="start"
                           step="1"
                           type="time"
                         />
@@ -4383,7 +4398,7 @@ exports[`main entry-point app > matches snapshot for edit MPS 1`] = `
                         <input
                           class="form-control is-valid"
                           min="00:00:01"
-                          name="duration_2"
+                          name="duration"
                           step="1"
                           type="time"
                         />
@@ -4400,7 +4415,7 @@ exports[`main entry-point app > matches snapshot for edit MPS 1`] = `
                       </div>
                     </li>
                     <li
-                      class="row mt-1 p-1  bg-primary-subtle"
+                      class="row mt-1 p-1 bg-primary-subtle"
                       data-item-id="1"
                       draggable="true"
                       key="1"
@@ -4454,8 +4469,8 @@ exports[`main entry-point app > matches snapshot for edit MPS 1`] = `
                       >
                         <input
                           class="form-control is-valid"
-                          id="field-pid_1"
-                          name="pid_1"
+                          id="field-pid"
+                          name="pid"
                           required=""
                           type="text"
                         />
@@ -4465,7 +4480,7 @@ exports[`main entry-point app > matches snapshot for edit MPS 1`] = `
                       >
                         <select
                           class="form-select is-valid"
-                          name="stream_1"
+                          name="stream"
                           required=""
                         >
                           <option
@@ -4491,7 +4506,7 @@ exports[`main entry-point app > matches snapshot for edit MPS 1`] = `
                         <input
                           class="form-control is-valid"
                           min="00:00:00"
-                          name="start_1"
+                          name="start"
                           step="1"
                           type="time"
                         />
@@ -4502,7 +4517,7 @@ exports[`main entry-point app > matches snapshot for edit MPS 1`] = `
                         <input
                           class="form-control is-valid"
                           min="00:00:01"
-                          name="duration_1"
+                          name="duration"
                           step="1"
                           type="time"
                         />
@@ -10148,7 +10163,7 @@ exports[`main entry-point app > matches snapshot for list MPS 1`] = `
             class="name text-center"
           >
             <a
-              href="/multi-period-streams/demo"
+              href="/multi-period-streams/edit/demo"
             >
               demo
             </a>
@@ -10157,7 +10172,7 @@ exports[`main entry-point app > matches snapshot for list MPS 1`] = `
             class="title text-center"
           >
             <a
-              href="/multi-period-streams/demo"
+              href="/multi-period-streams/edit/demo"
             >
               first title
             </a>
@@ -10178,7 +10193,7 @@ exports[`main entry-point app > matches snapshot for list MPS 1`] = `
             class="name text-center"
           >
             <a
-              href="/multi-period-streams/second"
+              href="/multi-period-streams/edit/second"
             >
               second
             </a>
@@ -10187,7 +10202,7 @@ exports[`main entry-point app > matches snapshot for list MPS 1`] = `
             class="title text-center"
           >
             <a
-              href="/multi-period-streams/second"
+              href="/multi-period-streams/edit/second"
             >
               Second MPS example
             </a>
@@ -10210,7 +10225,7 @@ exports[`main entry-point app > matches snapshot for list MPS 1`] = `
     >
       <a
         class="btn btn-primary btn-sm m-2"
-        href="/multi-period-streams/.add"
+        href="/multi-period-streams/add"
       >
         Add a Stream
       </a>
