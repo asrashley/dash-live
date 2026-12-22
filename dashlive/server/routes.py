@@ -351,10 +351,11 @@ routes: dict[str, Route] = {
 }
 
 ui_routes: dict[str, UiRoute] = {
-    "add-mps": UiRoute(r'/multi-period-streams/add/'),
+    "add-mps": UiRoute(r'/multi-period-streams/add'),
     "change-password": UiRoute(r'/change-password'),
     "cgi-options": UiRoute(r'/options'),
     "edit-mps": UiRoute(r'/multi-period-streams/edit/<mps_name>'),
+    "edit-mps-redirect": UiRoute(r'/multi-period-streams/edit'),
     "edit-user": UiRoute(r'/users/<username>'),
     "home": UiRoute(r'/'),
     "list-mps": UiRoute(r'/multi-period-streams'),

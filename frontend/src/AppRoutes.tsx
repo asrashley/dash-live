@@ -1,4 +1,4 @@
-import { Route, Switch } from "wouter-preact";
+import { Redirect, Route, Switch } from "wouter-preact";
 import lazy from "preact-lazy";
 
 import { uiRouteMap } from "@dashlive/routemap";
@@ -104,12 +104,17 @@ const VideoPlayer = lazy(
   VideoPlayerFallback
 );
 
+function EditMpsRedirect() {
+  return <Redirect to={uiRouteMap.listMps.route} />;
+}
+
 export function AppRoutes() {
   return (
     <Switch>
       <Route component={ListStreamsPage} path={uiRouteMap.listMps.route} />
       <Route component={AddStreamPage} path={uiRouteMap.addMps.route} />
       <Route component={EditStreamPage} path={uiRouteMap.editMps.route} />
+      <Route component={EditMpsRedirect} path={uiRouteMap.editMpsRedirect.route} />
       <Route component={LoginPage} path={uiRouteMap.login.route} />
       <Route component={CgiOptionsPage} path={uiRouteMap.cgiOptions.route} />
       <Route component={ListUsersPage} path={uiRouteMap.listUsers.route} />
