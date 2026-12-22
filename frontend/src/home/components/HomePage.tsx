@@ -17,6 +17,8 @@ import { StreamOptionsContext } from '../types/StreamOptionsHook';
 import { LoadingSpinner } from "../../components/LoadingSpinner";
 import { StreamOptionsForm } from "./StreamOptionsForm";
 import { ViewManifest } from "./ViewManifest";
+import { Show } from "@preact/signals/utils";
+import { Alert } from "../../components/Alert";
 
 interface UrlGenFnProps {
   mode: string;
@@ -63,6 +65,8 @@ export default function HomePage() {
     generateUrl(uiRouteMap.video.url,
       ({mode, manifest, mps_name: stream}) => uiRouteMap.video.url({mode: `mps-${mode}`, manifest, stream}),
       mode, manifestBaseName, stream, nonDefaultOptions));
+  const noStreams = useComputed<boolean>(() => combinedStreams.loaded.value && combinedStreams.streamNames.value.length === 0);
+  const loadedOrError = useComputed<boolean>(() => combinedStreams.loaded.value || !!combinedStreams.error.value);
   const setViewing = useCallback((flag: boolean) => {
     viewing.value = flag;
     editUrl.value = new URL(genManifest.value.href);
@@ -71,21 +75,25 @@ export default function HomePage() {
     editUrl.value = new URL(url, document.location.href);
   }, [editUrl]);
 
-  if (combinedStreams.loaded.value === false) {
-    return <LoadingSpinner />;
-  }
-  if (combinedStreams.loaded.value && combinedStreams.streamNames.value.length === 0) {
-    return <div className="mb-3"><NoStreamsMessage /></div>;
-  }
   return <UseCombinedStreams.Provider value={combinedStreams}>
     <StreamOptionsContext.Provider value={streamOptionsHook}>
       <div>
-        <ManifestUrl manifestUrl={manifestUrl} editable={viewing} setValue={setManifestValue} />
-        <div id="with-modules">
-          <ButtonRow videoUrl={videoUrl} stream={stream} viewing={viewing} setViewing={setViewing} />
-          {viewing.value ? <ViewManifest manifestUrl={manifestUrl} /> : <StreamOptionsForm />}
-        </div>
-        <CgiInfoPanel />
+        <Show when={noStreams}>
+          <div className="mb-3"><NoStreamsMessage /></div>
+        </Show>
+        <Show when={loadedOrError} fallback={<LoadingSpinner />}>
+        <Show when={combinedStreams.error}>
+          <Alert id={0} level="danger" text={combinedStreams.error as ReadonlySignal<string>} />
+        </Show>
+          <ManifestUrl manifestUrl={manifestUrl} editable={viewing} setValue={setManifestValue} />
+          <div id="with-modules">
+            <ButtonRow videoUrl={videoUrl} stream={stream} viewing={viewing} setViewing={setViewing} />
+            <Show when={viewing} fallback={<StreamOptionsForm />}>
+              <ViewManifest manifestUrl={manifestUrl} />
+            </Show>
+          </div>
+          <CgiInfoPanel />
+        </Show>
       </div>
     </StreamOptionsContext.Provider>
   </UseCombinedStreams.Provider>;
